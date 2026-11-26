@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriCribs Delta | Verified No-Scam Rentals & Student Lodges in Delta State</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              950: '#022c22',
+              900: '#064e3b',
+              800: '#065f46',
+              700: '#047857',
+              600: '#059669',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbars and modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.2); opacity: 0; }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background-color: #10b981;
+      animation: pulseRing 2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-800 selection:text-white">
+
+  <!-- Top Anti-Scam Trust Banner -->
+  <div class="bg-emerald-950 text-emerald-100 text-xs sm:text-sm py-2 px-4 text-center border-b border-emerald-800/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-flex items-center gap-1 font-semibold text-amber-400">
+        <i data-lucide="shield-check" class="w-4 h-4"></i> 100% Physically Vetted in Delta State:
+      </span>
+      <span>Never pay non-refundable "form fees" or inspection fees to unverified agents. Every listing includes upfront Total Package pricing.</span>
+    </div>
+  </div>
+
+  <!-- Responsive Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-emerald-900 flex items-center justify-center text-amber-400 shadow-md group-hover:bg-emerald-800 transition">
+            <i data-lucide="home" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-extrabold tracking-tight text-slate-900">VeriCribs</span>
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">Delta</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">Zero-Scam Rentals & Campus Lodges</p>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <a href="#listings-section" class="hover:text-emerald-800 transition">Verified Listings</a>
+          <a href="#roommate-section" class="hover:text-emerald-800 transition flex items-center gap-1.5">
+            Roommate Finder
+            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded-md">DELSU / DSPZ</span>
+          </a>
+          <button onclick="openVerifyLandlordModal()" class="hover:text-emerald-800 transition">Verify a Landlord</button>
+          <a href="#anti-scam-section" class="hover:text-emerald-800 transition">How We Vet</a>
+        </nav>
+
+        <!-- Desktop CTA Actions -->
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="openScamReportModal()" class="text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Report Scam
+          </button>
+          <button onclick="openListPropertyModal()" class="text-sm font-semibold text-white bg-emerald-900 hover:bg-emerald-800 px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i> List Property
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#listings-section" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-900">Verified Listings</a>
+      <a href="#roommate-section" onclick="closeMobileMenu()" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-900">
+        <span>Roommate Finder</span>
+        <span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 rounded-md">DELSU & DSPZ</span>
+      </a>
+      <button onclick="closeMobileMenu(); openVerifyLandlordModal();" class="w-full text-left px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-900">Verify a Landlord / Agent</button>
+      <a href="#anti-scam-section" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-900">Our Anti-Scam Guarantee</a>
+      <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+        <button onclick="closeMobileMenu(); openScamReportModal();" class="py-2.5 px-3 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 flex items-center justify-center gap-1.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i> Report Scam
+        </button>
+        <button onclick="closeMobileMenu(); openListPropertyModal();" class="py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-emerald-900 flex items-center justify-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i> List Property
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section & Smart Search Filter -->
+  <section class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+    <!-- Subtle Decorative Pattern -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#fbbf24 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-800/80 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold shadow-sm">
+          <span class="relative w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+          <span>Serving Asaba • Warri • Abraka • Oleh • Ozoro</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Rent Verified Homes in Delta State. <span class="text-amber-400">Zero Fake Listings.</span>
+        </h1>
+
+        <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          See the <strong class="text-white">true Total Package price</strong> upfront (Rent + Caution + Legal + Agency), watch real video walkthroughs, and connect directly with NIN-verified landlords and campus caretakers.
+        </p>
+
+        <!-- Quick City Chips -->
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <span class="text-xs text-emerald-200/80 font-medium">Popular hubs:</span>
+          <button onclick="quickSelectCity('Asaba')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 hover:bg-amber-400 hover:text-emerald-950 transition">Asaba (Okpanam / DBS)</button>
+          <button onclick="quickSelectCity('Warri')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 hover:bg-amber-400 hover:text-emerald-950 transition">Warri & Effurun GRA</button>
+          <button onclick="quickSelectCity('Abraka')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 hover:bg-amber-400 hover:text-emerald-950 transition">Abraka (DELSU)</button>
+          <button onclick="quickSelectCity('Oleh')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 hover:bg-amber-400 hover:text-emerald-950 transition">Oleh Campus</button>
+          <button onclick="quickSelectCity('Ozoro')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 hover:bg-amber-400 hover:text-emerald-950 transition">Ozoro (DSPZ)</button>
+        </div>
+      </div>
+
+      <!-- Smart Search & Filter Card -->
+      <div class="mt-8 sm:mt-10 max-w-5xl mx-auto bg-white text-slate-800 rounded-2xl shadow-2xl p-4 sm:p-6 border border-slate-200/80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Location Filter -->
+          <div>
+            <label for="filter-city" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">City / Campus Hub</label>
+            <div class="relative">
+              <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700 absolute left-3.5 top-3.5 pointer-events-none"></i>
+              <select id="filter-city" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                <option value="ALL">All Delta Cities & Campuses</option>
+                <option value="Asaba">Asaba (Capital Territory)</option>
+                <option value="Warri">Warri & Effurun</option>
+                <option value="Abraka">Abraka (DELSU Main)</option>
+                <option value="Oleh">Oleh (DELSU Engineering/Law)</option>
+                <option value="Ozoro">Ozoro (DSPZ Polytechnic)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Property Type Filter -->
+          <div>
+            <label for="filter-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Apartment / Lodge Type</label>
+            <div class="relative">
+              <i data-lucide="building-2" class="w-4 h-4 text-emerald-700 absolute left-3.5 top-3.5 pointer-events-none"></i>
+              <select id="filter-type" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                <option value="ALL">All Property Types</option>
+                <option value="Self-Contain">Self-Contain / Studio</option>
+                <option value="1-Bedroom Flat">1-Bedroom Flat (Mini Flat)</option>
+                <option value="2-Bedroom Flat">2-Bedroom Flat</option>
+                <option value="Shared Lodge">Shared Student Lodge</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Max Total Budget Filter -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="filter-budget" class="text-xs font-bold uppercase tracking-wider text-slate-500">Max Total Package</label>
+              <span id="budget-display" class="text-xs font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">Up to ₦1,500,000</span>
+            </div>
+            <input id="filter-budget" type="range" min="120000" max="1500000" step="20000" value="1500000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-800 mt-2.5" />
+            <div class="flex justify-between text-[10px] text-slate-400 font-medium mt-1">
+              <span>₦120k</span>
+              <span>₦750k</span>
+              <span>₦1.5M+</span>
+            </div>
+          </div>
+
+          <!-- Search Button -->
+          <div class="flex flex-col justify-end">
+            <button onclick="applyFilters(true)" class="w-full py-3 px-5 bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-sm rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+              <i data-lucide="search" class="w-4 h-4 text-amber-400"></i>
+              <span>Find Verified Homes</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Filter Bar: Direct Landlord Toggle & Active Stats -->
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <label class="inline-flex items-center gap-3 cursor-pointer select-none">
+            <input id="filter-direct-only" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-emerald-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-800 relative"></div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+              Direct Landlord Only <span class="px-2 py-0.5 text-[11px] font-bold bg-amber-100 text-amber-900 rounded-full">0% Agency Fee</span>
+            </span>
+          </label>
+
+          <div class="flex items-center gap-4 text-xs text-slate-500">
+            <span class="flex items-center gap-1"><i data-lucide="badge-check" class="w-4 h-4 text-amber-500"></i> Deed & NIN Checked</span>
+            <span class="flex items-center gap-1"><i data-lucide="video" class="w-4 h-4 text-emerald-700"></i> Video Walkthroughs</span>
+            <button onclick="resetFilters()" class="text-emerald-800 font-semibold hover:underline">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Verified Property Listings Section -->
+  <section id="listings-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-500"></i> Field-Inspected Inventory
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Verified Apartments & Student Lodges</h2>
+        <p class="text-sm text-slate-600 mt-1">Click any property to inspect the full <span class="font-semibold text-slate-800">Total Package breakdown</span>, watch the video tour, or schedule an inspection.</p>
+      </div>
+
+      <div class="flex items-center gap-3 self-start sm:self-end">
+        <span id="results-count" class="text-xs sm:text-sm font-bold text-slate-700 bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-sm">
+          Showing 8 Verified Properties
+        </span>
+        <select id="sort-select" onchange="applyFilters(false)" class="text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 px-3 py-2 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Total Package: Low to High</option>
+          <option value="price-desc">Total Package: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Listings Grid -->
+    <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-listings" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center max-w-lg mx-auto my-8 shadow-sm">
+      <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="search-x" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">No verified properties match those exact filters</h3>
+      <p class="text-sm text-slate-600 mt-1 mb-5">Try increasing your max total package budget or switching back to all cities in Delta State.</p>
+      <button onclick="resetFilters()" class="px-5 py-2.5 bg-emerald-900 text-white text-sm font-bold rounded-xl hover:bg-emerald-800 transition">Show All Verified Listings</button>
+    </div>
+  </section>
+
+  <!-- Student Roommate-Matching Hub (DELSU & DSPZ Focus) -->
+  <section id="roommate-section" class="bg-slate-900 text-white py-14 sm:py-20 border-y border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i> DELSU & Delta State Poly (DSPZ) Hub
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Student Roommate-Matching Hub</h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+            Split rent, caution fees, and generator fuel costs safely with matric-verified students in <span class="text-white font-semibold">Abraka, Oleh, and Ozoro</span>. Match by study habits, budget, and lifestyle.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openRoommatePostModal()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Post Roommate Request
+          </button>
+        </div>
+      </div>
+
+      <!-- Campus Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2 mb-7">
+        <button onclick="filterRoommates('ALL')" data-campus="ALL" class="roommate-tab active-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white transition">All Campuses (6)</button>
+        <button onclick="filterRoommates('Abraka')" data-campus="Abraka" class="roommate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">DELSU Abraka</button>
+        <button onclick="filterRoommates('Oleh')" data-campus="Oleh" class="roommate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">DELSU Oleh</button>
+        <button onclick="filterRoommates('Ozoro')" data-campus="Ozoro" class="roommate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">DSPZ Ozoro</button>
+      </div>
+
+      <!-- Roommate Cards Grid -->
+      <div id="roommate-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Anti-Scam & Transparency Guarantee Section -->
+  <section id="anti-scam-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+        <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-800"></i> The VeriCribs Shield
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">How We Eliminate Rental Scams in Delta State</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-2">No more paying ₦5,000 "inspection fees" for apartments that were rented out three weeks ago.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Step 1 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm relative">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center font-extrabold text-lg mb-5 shadow-sm">
+          01
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-2">Physical Field Verification</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Our local field agents in Asaba, Warri, Abraka, Oleh, and Ozoro physically visit every property, check water/light infrastructure, and record unedited timestamped video walkthroughs.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm relative">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center font-extrabold text-lg mb-5 shadow-sm">
+          02
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-2">NIN & Ownership Deed Audit</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Every landlord or authorized caretaker submits their NIN, utility bill, and property authorization before listing. Direct landlord properties carry our <span class="font-semibold text-emerald-800">0% Agency Fee</span> badge.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm relative">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center font-extrabold text-lg mb-5 shadow-sm">
+          03
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-2">Upfront Total Package Lock</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Landlords cannot inflate caution or legal fees after you inspect. The exact Total Package displayed on VeriCribs is locked in, and all rent payments go straight to the verified owner's account.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Callout Banner -->
+    <div class="mt-10 bg-emerald-900 rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-400 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-alert" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h4 class="text-lg font-extrabold">Found a house offline? Let us verify the agent or landlord first!</h4>
+          <p class="text-sm text-emerald-100 mt-1">Run a free check against our Delta State blacklist or request a physical verification officer before transferring a kobo.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 w-full md:w-auto shrink-0">
+        <button onclick="openVerifyLandlordModal()" class="flex-1 md:flex-none px-5 py-3 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm rounded-xl transition text-center">
+          Verify Landlord / Agent
+        </button>
+        <button onclick="openScamReportModal()" class="flex-1 md:flex-none px-5 py-3 bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl border border-emerald-700 transition text-center">
+          Report a Scam
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Brand Info -->
+        <div>
+          <div class="flex items-center gap-2 text-white mb-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-800 flex items-center justify-center text-amber-400">
+              <i data-lucide="home" class="w-4 h-4"></i>
+            </div>
+            <span class="text-lg font-extrabold">VeriCribs <span class="text-amber-400">Delta</span></span>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">
+            Delta State's trusted zero-scam housing and student accommodation directory. Transparent pricing, verified deeds, and direct owner access.
+          </p>
+          <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-emerald-400 font-semibold">
+            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Tenant Helpline: 0800-VERICRIBS
+          </div>
+        </div>
+
+        <!-- Delta Coverage Areas -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Delta Coverage Hubs</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="quickSelectCity('Asaba')" class="hover:text-amber-400 transition">Asaba (Okpanam Rd, DBS, DLA, GRA)</button></li>
+            <li><button onclick="quickSelectCity('Warri')" class="hover:text-amber-400 transition">Warri & Effurun (GRA, Jakpa Rd, PTI)</button></li>
+            <li><button onclick="quickSelectCity('Abraka')" class="hover:text-amber-400 transition">Abraka (DELSU Campus Gate, Lucas)</button></li>
+            <li><button onclick="quickSelectCity('Oleh')" class="hover:text-amber-400 transition">Oleh (Irri Rd, Emiye, DELSU Campus)</button></li>
+            <li><button onclick="quickSelectCity('Ozoro')" class="hover:text-amber-400 transition">Ozoro (Ala Square, NDC Rd, DSPZ)</button></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Platform Tools</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#listings-section" class="hover:text-amber-400 transition">Browse Verified Rentals</a></li>
+            <li><a href="#roommate-section" class="hover:text-amber-400 transition">DELSU & DSPZ Roommate Finder</a></li>
+            <li><button onclick="openVerifyLandlordModal()" class="hover:text-amber-400 transition">Landlord & Caretaker Lookup</button></li>
+            <li><button onclick="openListPropertyModal()" class="hover:text-amber-400 transition">List Your Property (Landlords)</button></li>
+            <li><button onclick="openScamReportModal()" class="hover:text-rose-400 transition">Report Fraudulent Agent</button></li>
+          </ul>
+        </div>
+
+        <!-- Field Offices -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Verification Desks</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span><strong class="text-slate-200">Asaba Hub:</strong> Suite 14, Summit Road Plaza, Asaba.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span><strong class="text-slate-200">Warri Hub:</strong> 28 Effurun-Sapele Road, Effurun.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span><strong class="text-slate-200">Campus Desk:</strong> Opposite DELSU Site 2 Gate, Abraka.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 VeriCribs Delta Technologies Ltd. Built for safer housing in Delta State, Nigeria.</p>
+        <div class="flex items-center gap-4">
+          <span>NDPR Compliant</span>
+          <span>•</span>
+          <span>100% Transparent Fee Policy</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PROPERTY DETAILS, VIDEO WALKTHROUGH & COST BREAKDOWN MODAL            -->
+  <!-- ===================================================================== -->
+  <div id="property-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+      <!-- Modal Top Header -->
+      <div class="flex items-center justify-between px-5 py-4 bg-slate-50 border-b border-slate-200">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="modal-city-badge" class="px-2.5 py-1 rounded-lg bg-emerald-900 text-white text-xs font-bold">Asaba</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">
+            <i data-lucide="badge-check" class="w-3.5 h-3.5 text-amber-600"></i> NIN & Deed Verified
+          </span>
+          <span id="modal-direct-badge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">Direct Landlord (0% Agency)</span>
+        </div>
+        <button onclick="closePropertyModal()" aria-label="Close modal" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <!-- Title & Address -->
+        <div>
+          <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Property Title</h2>
+          <p id="modal-location" class="text-sm text-slate-600 flex items-center gap-1.5 mt-1">
+            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700"></i> <span>Neighborhood, City</span>
+          </p>
+        </div>
+
+        <!-- Media Toggle: Photo Gallery vs Simulated Video Walkthrough -->
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <button id="tab-photo-btn" onclick="switchMediaTab('photo')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-900 text-white flex items-center gap-1.5 transition">
+              <i data-lucide="image" class="w-4 h-4"></i> Verified Photos
+            </button>
+            <button id="tab-video-btn" onclick="switchMediaTab('video')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5 transition">
+              <i data-lucide="play-circle" class="w-4 h-4 text-amber-600"></i> Video Walkthrough <span class="text-[10px] px-1.5 py-0.5 bg-amber-200 text-amber-950 rounded">Unedited</span>
+            </button>
+          </div>
+
+          <!-- Photo View -->
+          <div id="media-photo-view" class="relative rounded-2xl overflow-hidden bg-slate-200 aspect-[16/9] max-h-[380px]">
+            <img id="modal-image" src="" alt="Property Interior" class="w-full h-full object-cover" />
+            <div class="absolute bottom-3 left-3 bg-slate-950/80 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              <i data-lucide="camera" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span id="modal-photo-caption">Verified Field Photo • Inspected by VeriCribs Delta Team</span>
+            </div>
+          </div>
+
+          <!-- Simulated Video Walkthrough View -->
+          <div id="media-video-view" class="hidden relative rounded-2xl overflow-hidden bg-slate-950 aspect-[16/9] max-h-[380px] border border-slate-800">
+            <img id="modal-video-bg" src="" alt="Video Preview" class="w-full h-full object-cover opacity-55 transition-transform duration-1000" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent flex flex-col justify-between p-4 sm:p-6 text-white">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-600 text-white text-xs font-bold">
+                  <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> FIELD WALKTHROUGH CAM
+                </span>
+                <span id="video-timestamp" class="text-xs font-mono bg-black/60 px-2.5 py-1 rounded">00:00 / 01:45 • Gate & Compound</span>
+              </div>
+
+              <!-- Center Play Control -->
+              <div class="text-center my-auto">
+                <button id="video-play-toggle" onclick="toggleWalkthroughPlayback()" class="w-16 h-16 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 flex items-center justify-center mx-auto shadow-xl transition transform hover:scale-105">
+                  <i id="video-play-icon" data-lucide="play" class="w-7 h-7 fill-current"></i>
+                </button>
+                <p id="video-narration" class="mt-3 text-xs sm:text-sm font-medium bg-black/70 inline-block px-4 py-1.5 rounded-full text-emerald-200">
+                  Click play to tour compound, water borehole, POP ceiling & bathroom tiles
+                </p>
+              </div>
+
+              <!-- Tour Chapters -->
+              <div class="space-y-2">
+                <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+                  <div id="video-progress-bar" class="bg-amber-400 h-full w-1/4 transition-all duration-500"></div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                  <button onclick="jumpVideoChapter(0)" class="px-2.5 py-1 rounded bg-white/15 hover:bg-amber-400 hover:text-slate-950 font-semibold transition">0:00 Compound & Security</button>
+                  <button onclick="jumpVideoChapter(1)" class="px-2.5 py-1 rounded bg-white/15 hover:bg-amber-400 hover:text-slate-950 font-semibold transition">0:35 Living Area & POP</button>
+                  <button onclick="jumpVideoChapter(2)" class="px-2.5 py-1 rounded bg-white/15 hover:bg-amber-400 hover:text-slate-950 font-semibold transition">1:10 Kitchen & Running Water</button>
+                  <button onclick="jumpVideoChapter(3)" class="px-2.5 py-1 rounded bg-white/15 hover:bg-amber-400 hover:text-slate-950 font-semibold transition">1:30 Prepaid Meter & Street</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Grid: Left (Details + Breakdown), Right (Landlord + Booking) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left 7 Cols -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Property Highlights & Description -->
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2">Apartment Features & Utilities</h3>
+              <p id="modal-description" class="text-sm text-slate-700 leading-relaxed mb-3"></p>
+              <div id="modal-amenities" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Transparent Total Package Breakdown Box -->
+            <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-extrabold text-emerald-950 flex items-center gap-2">
+                  <i data-lucide="receipt" class="w-5 h-5 text-emerald-700"></i> Transparent Total Package Breakdown
+                </h3>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-900 text-amber-300">Zero Hidden Fees</span>
+              </div>
+
+              <div class="space-y-2.5 text-sm">
+                <div class="flex justify-between text-slate-700">
+                  <span>Basic Annual Rent (1 Year)</span>
+                  <span id="cost-rent" class="font-bold text-slate-900">₦0</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                  <span class="flex items-center gap-1">Caution / Refundable Damages Fee</span>
+                  <span id="cost-caution" class="font-semibold text-slate-900">₦0</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                  <span>Legal & Tenancy Agreement Fee</span>
+                  <span id="cost-legal" class="font-semibold text-slate-900">₦0</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                  <span id="cost-agency-label">Agency / Commission Fee</span>
+                  <span id="cost-agency" class="font-semibold text-slate-900">₦0</span>
+                </div>
+                <div class="pt-3 border-t border-emerald-200 flex items-center justify-between">
+                  <div>
+                    <span class="block text-xs font-bold uppercase text-emerald-800">Total Initial Package</span>
+                    <span class="text-[11px] text-slate-500">Exact amount payable upon agreement</span>
+                  </div>
+                  <span id="cost-total" class="text-xl sm:text-2xl font-extrabold text-emerald-950">₦0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Verified Landlord / Caretaker Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="flex items-center gap-3">
+                <div id="landlord-initials" class="w-12 h-12 rounded-full bg-emerald-900 text-amber-400 font-extrabold flex items-center justify-center text-base shrink-0">
+                  CO
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h4 id="landlord-name" class="font-extrabold text-slate-900 text-sm">Chief Ovie</h4>
+                    <i data-lucide="badge-check" class="w-4 h-4 text-amber-500"></i>
+                  </div>
+                  <p id="landlord-role" class="text-xs text-slate-500">Verified Property Owner</p>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-slate-50 p-2 rounded-lg">
+                  <span class="text-slate-400 block text-[10px] uppercase font-bold">ID & Deed</span>
+                  <span class="font-bold text-emerald-800 flex items-center gap-1 mt-0.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> NIN Confirmed</span>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-lg">
+                  <span class="text-slate-400 block text-[10px] uppercase font-bold">Response Rate</span>
+                  <span id="landlord-response" class="font-bold text-slate-800 mt-0.5 block">98% (Under 1 hr)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Inspection Scheduler -->
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-extrabold text-slate-900 text-sm">Schedule Physical Inspection</h4>
+                <span id="modal-inspection-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">Free Inspection</span>
+              </div>
+              <p class="text-xs text-slate-600 mb-3">Inspect in person with our verified caretaker or field officer.</p>
+
+              <form id="inspection-form" onsubmit="submitInspectionBooking(event)" class="space-y-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Your Full Name</label>
+                  <input type="text" id="inspect-name" required placeholder="e.g. Chinedu Okeke" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">WhatsApp Phone Number</label>
+                  <input type="tel" id="inspect-phone" required placeholder="e.g. 0803 123 4567" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Preferred Date</label>
+                    <input type="date" id="inspect-date" required class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Time Slot</label>
+                    <select id="inspect-time" class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                      <option>10:00 AM</option>
+                      <option>12:30 PM</option>
+                      <option>03:00 PM</option>
+                      <option>04:30 PM</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 px-4 bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
+                  <i data-lucide="calendar-check" class="w-4 h-4 text-amber-400"></i> Confirm Inspection Slot
+                </button>
+              </form>
+
+              <!-- Booking Confirmation State -->
+              <div id="inspection-success" class="hidden bg-emerald-900 text-white rounded-xl p-4 text-center space-y-2">
+                <div class="w-10 h-10 rounded-full bg-amber-400 text-emerald-950 flex items-center justify-center mx-auto">
+                  <i data-lucide="check" class="w-6 h-6"></i>
+                </div>
+                <h5 class="font-extrabold text-sm">Inspection Slot Locked!</h5>
+                <p id="inspection-success-text" class="text-xs text-emerald-100 leading-relaxed"></p>
+                <button onclick="resetInspectionForm()" class="text-[11px] underline text-amber-300 font-semibold">Book another time</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ROOMMATE CONNECT / POST REQUEST MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="roommate-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="max-w-md mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-10">
+      <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <h3 id="roommate-modal-title" class="font-extrabold text-base flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4 text-amber-400"></i> <span>Connect with Student Roommate</span>
+        </h3>
+        <button onclick="closeRoommateModal()" class="p-1.5 rounded-lg hover:bg-emerald-800 text-emerald-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Connect View -->
+      <div id="roommate-connect-body" class="p-5 space-y-4">
+        <div id="target-roommate-summary" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-1"></div>
+        <form onsubmit="submitRoommateIntro(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Your Name & School / Level</label>
+            <input type="text" id="rm-sender-name" required placeholder="e.g. Eseoghene M. (DELSU 200L)" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Your WhatsApp Number</label>
+            <input type="tel" id="rm-sender-phone" required placeholder="e.g. 0812 345 6789" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Short Intro Message</label>
+            <textarea id="rm-sender-msg" rows="3" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-emerald-700 focus:outline-none">Hi! I saw your verified profile on VeriCribs Delta. My budget matches and I'd love to split a verified lodge near campus.</textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm rounded-xl transition">
+            Send Verified Intro Request
+          </button>
+        </form>
+      </div>
+
+      <!-- Post Request View -->
+      <div id="roommate-post-body" class="hidden p-5 space-y-3">
+        <form onsubmit="submitNewRoommateProfile(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
+              <input type="text" id="new-rm-name" required placeholder="e.g. Tega O." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Campus Hub</label>
+              <select id="new-rm-campus" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                <option value="Abraka">DELSU Abraka</option>
+                <option value="Oleh">DELSU Oleh</option>
+                <option value="Ozoro">DSPZ Ozoro</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Department & Level</label>
+              <input type="text" id="new-rm-dept" required placeholder="e.g. Mass Comm • 300L" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Your Budget Split (₦/yr)</label>
+              <input type="number" id="new-rm-budget" required placeholder="e.g. 110000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Area & Habits</label>
+            <input type="text" id="new-rm-tags" required placeholder="e.g. Campus Gate, Quiet/Study-focused, Non-smoker" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs sm:text-sm rounded-xl transition">
+            Publish Verified Student Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UTILITY MODALS: VERIFY LANDLORD / LIST PROPERTY / REPORT SCAM         -->
+  <!-- ===================================================================== -->
+  <div id="utility-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="max-w-lg mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-10">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 id="utility-modal-title" class="font-extrabold text-base">Verify a Landlord or Agent</h3>
+        <button onclick="closeUtilityModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="utility-modal-content" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-emerald-950 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-emerald-700 flex items-start gap-3">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+    <div class="text-xs sm:text-sm">
+      <p id="toast-title" class="font-extrabold">Action Confirmed</p>
+      <p id="toast-msg" class="text-emerald-200 mt-0.5"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATASET: VERIFIED DELTA STATE PROPERTIES
+    // =========================================================================
+    const propertiesData = [
+      {
+        id: 1,
+        title: "Executive POP 1-Bedroom Flat (Newly Built)",
+        city: "Asaba",
+        neighborhood: "Off Okpanam Road, by Marble Hill",
+        type: "1-Bedroom Flat",
+        baseRent: 550000,
+        cautionFee: 50000,
+        legalFee: 55000,
+        agencyFee: 0,
+        directLandlord: true,
+        inspectionPolicy: "Free Inspection",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+        description: "Spacious, flood-free executive 1-bedroom flat in a paved, gated compound off Okpanam Road. Features full POP ceiling, fitted kitchen cabinets, dedicated prepaid meter, borehole water treatment, and 24/7 uniformed security.",
+        amenities: ["Prepaid Meter", "Flood-Free Tarred Street", "POP Ceiling", "24/7 Security", "Treated Borehole"],
+        landlord: { name: "Engr. Chukwuma Nwosu", role: "Direct Landlord (Deed Verified)", initials: "CN", response: "99% (Under 30 mins)" }
+      },
+      {
+        id: 2,
+        title: "Modern Campus Gate Self-Contain Lodge",
+        city: "Abraka",
+        neighborhood: "Site 2 Campus Gate, Abraka (DELSU)",
+        type: "Self-Contain",
+        baseRent: 160000,
+        cautionFee: 15000,
+        legalFee: 15000,
+        agencyFee: 0,
+        directLandlord: true,
+        inspectionPolicy: "Free Inspection",
+        image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+        description: "3 minutes walk to DELSU Site 2 main gate. Tiled room with private kitchen slab, modern wardrobe, steady overhead tank water supply, and solar-powered compound security lights for night reading.",
+        amenities: ["3 Mins to DELSU Gate", "Solar Compound Lights", "Private Kitchenette", "Steady Water", "Fenced & Gated"],
+        landlord: { name: "Mrs. Grace Oghenekevwe", role: "Direct Landlady (NIN Verified)", initials: "GO", response: "97% (Under 1 hr)" }
+      },
+      {
+        id: 3,
+        title: "Luxury Serviced 2-Bedroom Flat in GRA",
+        city: "Warri",
+        neighborhood: "Effurun GRA, near Airport Road",
+        type: "2-Bedroom Flat",
+        baseRent: 950000,
+        cautionFee: 100000,
+        legalFee: 95000,
+        agencyFee: 95000,
+        directLandlord: false,
+        inspectionPolicy: "₦2,000 Refundable",
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+        description: "Serene 2-bedroom apartment with all rooms en-suite plus visitor's toilet in Effurun GRA. Interlocked compound with ample parking for 2 cars per flat, Band-A feeder power line, and verified estate security.",
+        amenities: ["All Rooms En-suite", "Band-A Power Feeder", "2-Car Parking", "Interlocked Compound", "Water Heater"],
+        landlord: { name: "Barr. Efe Atake", role: "Verified Estate Caretaker", initials: "EA", response: "95% (Under 2 hrs)" }
+      },
+      {
+        id: 4,
+        title: "Engineering Annex Student Self-Contain",
+        city: "Oleh",
+        neighborhood: "Irri Road, 5 mins to DELSU Oleh Campus",
+        type: "Self-Contain",
+        baseRent: 130000,
+        cautionFee: 10000,
+        legalFee: 10000,
+        agencyFee: 0,
+        directLandlord: true,
+        inspectionPolicy: "Free Inspection",
+        image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+        description: "Clean, well-ventilated self-contain built specifically for DELSU Oleh Engineering & Law students. Includes tiled floor, burglary-proof windows, clean borehole water, and quiet study environment.",
+        amenities: ["Walkable to Campus", "Burglary Proofed", "Clean Borehole", "Tiled Floors", "Zero Agency Fee"],
+        landlord: { name: "Pastor Samuel Eruemulor", role: "Direct Landlord (Deed Verified)", initials: "SE", response: "98% (Under 45 mins)" }
+      },
+      {
+        id: 5,
+        title: "DSPZ Polytechnic Executive Self-Con",
+        city: "Ozoro",
+        neighborhood: "Ala Square / NDC Road, Ozoro",
+        type: "Self-Contain",
+        baseRent: 120000,
+        cautionFee: 10000,
+        legalFee: 12000,
+        agencyFee: 0,
+        directLandlord: true,
+        inspectionPolicy: "Free Inspection",
+        image: "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80",
+        description: "Secure student lodge close to Delta State University of Science & Technology (DSPZ) Ozoro. High perimeter fence, steady running water, individual sub-meter, and friendly student community.",
+        amenities: ["Near DSPZ Main Gate", "Individual Sub-Meter", "High Fence Security", "Running Water", "Direct Owner"],
+        landlord: { name: "Mr. Okiemute Macaulay", role: "Direct Landlord (NIN Verified)", initials: "OM", response: "96% (Under 1 hr)" }
+      },
+      {
+        id: 6,
+        title: "Serviced Studio Apartment (DBS Axis)",
+        city: "Asaba",
+        neighborhood: "Off DBS Road, GRA Phase 1, Asaba",
+        type: "Self-Contain",
+        baseRent: 400000,
+        cautionFee: 40000,
+        legalFee: 40000,
+        agencyFee: 0,
+        directLandlord: true,
+        inspectionPolicy: "Free Inspection",
+        image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+        description: "Ideal for young professionals and civil servants in Asaba. Central location off DBS Road with quick access to Secretariat, Shoprite/Asaba Mall, and Summit Road. Includes inverter wiring and dedicated meter.",
+        amenities: ["Prime DBS Location", "Inverter Pre-Wired", "Prepaid Meter", "Paved Access Road", "Gated Security"],
+        landlord: { name: "Ngozi Obi-Okonkwo", role: "Direct Landlady (Deed Verified)", initials: "NO", response: "99% (Under 20 mins)" }
+      },
+      {
+        id: 7,
+        title: "Spacious 2-Bedroom Shared Student Lodge",
+        city: "Abraka",
+        neighborhood: "Lucas / Ethiope River Axis, Abraka",
+        type: "Shared Lodge",
+        baseRent: 280000,
+        cautionFee: 20000,
+        legalFee: 20000,
+        agencyFee: 0,
+        directLandlord: true,
+        inspectionPolicy: "Free Inspection",
+        image: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=900&q=80",
+        description: "Designed for two roommates splitting costs (₦160,000 total package per person!). Two large en-suite bedrooms, shared spacious parlor and kitchen, backup generator house, and 24/7 water.",
+        amenities: ["Ideal for 2 Roommates", "2 En-Suite Rooms", "Shared Kitchen & Parlor", "Backup Gen House", "Direct Landlord"],
+        landlord: { name: "Chief Akpofure Dafinone", role: "Direct Landlord (NIN Verified)", initials: "AD", response: "94% (Under 2 hrs)" }
+      },
+      {
+        id: 8,
+        title: "Renovated 1-Bedroom Mini Flat (Jakpa)",
+        city: "Warri",
+        neighborhood: "Off Jakpa Road, Effurun-Warri",
+        type: "1-Bedroom Flat",
+        baseRent: 420000,
+        cautionFee: 40000,
+        legalFee: 42000,
+        agencyFee: 42000,
+        directLandlord: false,
+        inspectionPolicy: "₦2,000 Refundable",
+        image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+        description: "Freshly painted 1-bedroom mini flat in a quiet close off Jakpa Road. Features modern kitchen tiles, dining nook, cross-ventilated living room, prepaid meter, and flood-free drainage.",
+        amenities: ["Prepaid Meter", "Flood-Free Close", "Modern Kitchen", "Cross-Ventilated", "Verified Caretaker"],
+        landlord: { name: "Tunde Bakare", role: "Verified Caretaker (NIN Checked)", initials: "TB", response: "96% (Under 1 hr)" }
+      }
+    ];
+
+    // =========================================================================
+    // DATASET: DELSU & DSPZ VERIFIED STUDENT ROOMMATES
+    // =========================================================================
+    let roommatesData = [
+      {
+        id: 101,
+        name: "Oghenetega M.",
+        campus: "Abraka",
+        school: "DELSU Abraka",
+        dept: "Pharmacy • 300 Level",
+        budget: 140000,
+        area: "Site 2 / Lucas Axis",
+        tags: ["Non-smoker", "Quiet / Study-focused", "Gen fuel 50/50 split"],
+        bio: "Looking for a neat, focused female roommate to split a verified 2-bed lodge near Site 2 gate."
+      },
+      {
+        id: 102,
+        name: "Chibuzo K.",
+        campus: "Oleh",
+        school: "DELSU Oleh",
+        dept: "Mechanical Eng. • 400 Level",
+        budget: 95000,
+        area: "Irri Road / Campus Gate",
+        tags: ["Early riser", "Tech-friendly", "Neat & organized"],
+        bio: "Already inspected a clean 2-room self-con apartment off Irri Road. Need a reliable guy to split total package."
+      },
+      {
+        id: 103,
+        name: "Ejiro P.",
+        campus: "Ozoro",
+        school: "DSPZ Ozoro",
+        dept: "Computer Science • HND 1",
+        budget: 85000,
+        area: "Ala Square / NDC Road",
+        tags: ["Non-smoker", "No overnight guests", "Solar fan owner"],
+        bio: "Easygoing HND1 student seeking a respectful roommate near DSPZ main campus."
+      },
+      {
+        id: 104,
+        name: "Favour O.",
+        campus: "Abraka",
+        school: "DELSU Abraka",
+        dept: "Mass Comm • 200 Level",
+        budget: 125000,
+        area: "Urhuoka / Campus Gate",
+        tags: ["Friendly", "Cooks often", "Cleanliness first"],
+        bio: "Looking for a tidy female coursemate or DELSU student to share a serviced self-contain or 2-bed flat."
+      },
+      {
+        id: 105,
+        name: "Eseoghene D.",
+        campus: "Oleh",
+        school: "DELSU Oleh",
+        dept: "Law • 300 Level",
+        budget: 110000,
+        area: "Emiye / Law Faculty Axis",
+        tags: ["Quiet / Library reader", "Non-smoker", "Bill split on time"],
+        bio: "Need a calm, studious roommate close to the Faculty of Law in Oleh."
+      },
+      {
+        id: 106,
+        name: "Kelvin U.",
+        campus: "Ozoro",
+        school: "DSPZ Ozoro",
+        dept: "Civil Engineering • ND 2",
+        budget: 80000,
+        area: "Hospital Road, Ozoro",
+        tags: ["Football fan", "Neat", "Gen fuel split"],
+        bio: "Ready to move in this month. Seeking a verified DSPZ student to split a newly tiled 2-bedroom apartment."
+      }
+    ];
+
+    // Helper: Format Nigerian Naira
+    function formatNaira(amount) {
+      return "₦" + Number(amount).toLocaleString("en-NG");
+    }
+
+    // Helper: Calculate Total Package
+    function getTotalPackage(item) {
+      return item.baseRent + item.cautionFee + item.legalFee + item.agencyFee;
+    }
+
+    // =========================================================================
+    // RENDER & FILTER VERIFIED LISTINGS
+    // =========================================================================
+    function renderListings(list) {
+      const grid = document.getElementById("listings-grid");
+      const emptyState = document.getElementById("empty-listings");
+      const countBadge = document.getElementById("results-count");
+
+      countBadge.textContent = `Showing ${list.length} Verified ${list.length === 1 ? "Property" : "Properties"}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = list.map(item => {
+        const totalPackage = getTotalPackage(item);
+        return `
+          <article onclick="openPropertyModal(${item.id})" class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between">
+            <div>
+              <!-- Image & Floating Badges -->
+              <div class="relative aspect-[16/10] bg-slate-200 overflow-hidden">
+                <img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-slate-950/20"></div>
+
+                <!-- Top Badges -->
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 text-[11px] font-extrabold shadow">
+                    <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> NIN & Deed Verified
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur-sm text-white text-[11px] font-semibold">
+                    <i data-lucide="video" class="w-3.5 h-3.5 text-amber-400"></i> Video Tour
+                  </span>
+                </div>
+
+                <!-- Bottom City & Inspection Badge -->
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                  <span class="inline-flex items-center gap-1 text-xs font-bold bg-emerald-950/90 px-2.5 py-1 rounded-lg border border-emerald-700/60">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i> ${item.city}
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg ${item.inspectionPolicy === 'Free Inspection' ? 'bg-emerald-600 text-white' : 'bg-white/95 text-slate-900'}">
+                    ${item.inspectionPolicy}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 text-xs text-slate-500 font-semibold mb-1">
+                  <span>${item.type}</span>
+                  ${item.directLandlord
+                    ? '<span class="text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full text-[11px] font-bold">Direct Landlord • 0% Agency</span>'
+                    : '<span class="text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full text-[11px]">Verified Caretaker</span>'}
+                </div>
+
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-emerald-800 transition line-clamp-1">
+                  ${item.title}
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${item.neighborhood}</p>
+
+                <!-- Key Amenities Pills -->
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  ${item.amenities.slice(0, 3).map(am => `
+                    <span class="text-[11px] font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${am}</span>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing Footer: Base Rent vs Total Package -->
+            <div class="px-5 pb-5 pt-3 border-t border-slate-100 bg-slate-50/60">
+              <div class="flex items-end justify-between">
+                <div>
+                  <span class="block text-[11px] text-slate-500 font-medium">Base Rent: <strong class="text-slate-700">${formatNaira(item.baseRent)}/yr</strong></span>
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-800 mt-1">Total Package (All-In)</span>
+                  <span class="text-xl font-extrabold text-slate-950">${formatNaira(totalPackage)}</span>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-900 bg-emerald-100 group-hover:bg-emerald-900 group-hover:text-white px-3 py-2 rounded-xl transition">
+                  Inspect <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    function applyFilters(shouldScroll = false) {
+      const city = document.getElementById("filter-city").value;
+      const type = document.getElementById("filter-type").value;
+      const maxBudget = Number(document.getElementById("filter-budget").value);
+      const directOnly = document.getElementById("filter-direct-only").checked;
+      const sortBy = document.getElementById("sort-select").value;
+
+      let filtered = propertiesData.filter(item => {
+        const total = getTotalPackage(item);
+        const matchCity = city === "ALL" || item.city === city;
+        const matchType = type === "ALL" || item.type === type;
+        const matchBudget = total <= maxBudget;
+        const matchDirect = !directOnly || item.directLandlord;
+        return matchCity && matchType && matchBudget && matchDirect;
+      });
+
+      if (sortBy === "price-asc") {
+        filtered.sort((a, b) => getTotalPackage(a) - getTotalPackage(b));
+      } else if (sortBy === "price-desc") {
+        filtered.sort((a, b) => getTotalPackage(b) - getTotalPackage(a));
+      }
+
+      renderListings(filtered);
+
+      if (shouldScroll) {
+        document.getElementById("listings-section").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function quickSelectCity(city) {
+      document.getElementById("filter-city").value = city;
+      applyFilters(true);
+    }
+
+    function resetFilters() {
+      document.getElementById("filter-city").value = "ALL";
+      document.getElementById("filter-type").value = "ALL";
+      document.getElementById("filter-budget").value = 1500000;
+      document.getElementById("budget-display").textContent = "Up to ₦1,500,000";
+      document.getElementById("filter-direct-only").checked = false;
+      document.getElementById("sort-select").value = "featured";
+      applyFilters(false);
+    }
+
+    // Live Budget Slider & Filter Listeners
+    document.getElementById("filter-budget").addEventListener("input", function () {
+      document.getElementById("budget-display").textContent = `Up to ${formatNaira(this.value)}`;
+      applyFilters(false);
+    });
+    document.getElementById("filter-city").addEventListener("change", () => applyFilters(false));
+    document.getElementById("filter-type").addEventListener("change", () => applyFilters(false));
+    document.getElementById("filter-direct-only").addEventListener("change", () => applyFilters(false));
+
+    // =========================================================================
+    // PROPERTY DETAILS MODAL & SIMULATED VIDEO WALKTHROUGH
+    // =========================================================================
+    let activeProperty = null;
+    let videoInterval = null;
+    let isPlayingVideo = false;
+    let currentChapter = 0;
+
+    const videoChapters = [
+      { time: "00:00 / 01:45 • Gate & Compound", progress: "25%", note: "Showing interlocked compound, high perimeter fence, and solar security floodlights." },
+      { time: "00:35 / 01:45 • Living Area & POP", progress: "50%", note: "Inspecting full POP ceiling, cross-ventilation windows, and freshly painted walls." },
+      { time: "01:10 / 01:45 • Kitchen & Running Water", progress: "75%", note: "Testing kitchen tap pressure from overhead borehole tank and tiled bathroom fittings." },
+      { time: "01:30 / 01:45 • Prepaid Meter & Road", progress: "100%", note: "Confirming dedicated prepaid meter box and flood-free access road outside the gate." }
+    ];
+
+    function openPropertyModal(id) {
+      const item = propertiesData.find(p => p.id === id);
+      if (!item) return;
+      activeProperty = item;
+
+      // Populate Header & Main Info
+      document.getElementById("modal-city-badge").textContent = item.city;
+      document.getElementById("modal-direct-badge").textContent = item.directLandlord ? "Direct Landlord (0% Agency)" : "Verified Caretaker";
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-location").querySelector("span").textContent = `${item.neighborhood} • ${item.city}, Delta State`;
+
+      // Media
+      document.getElementById("modal-image").src = item.image;
+      document.getElementById("modal-video-bg").src = item.image;
+      switchMediaTab("photo");
+
+      // Description & Amenities
+      document.getElementById("modal-description").textContent = item.description;
+      document.getElementById("modal-amenities").innerHTML = item.amenities.map(am => `
+        <span class="inline-flex items-center gap-1 text-xs font-semibold bg-slate-100 text-slate-800 px-3 py-1 rounded-lg border border-slate-200">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-700"></i> ${am}
+        </span>
+      `).join("");
+
+      // Cost Breakdown
+      const total = getTotalPackage(item);
+      document.getElementById("cost-rent").textContent = formatNaira(item.baseRent);
+      document.getElementById("cost-caution").textContent = formatNaira(item.cautionFee);
+      document.getElementById("cost-legal").textContent = formatNaira(item.legalFee);
+      document.getElementById("cost-agency-label").textContent = item.directLandlord ? "Agency Fee (Direct Landlord)" : "Agency / Caretaker Fee (10%)";
+      document.getElementById("cost-agency").textContent = item.agencyFee === 0 ? "₦0 (Waived)" : formatNaira(item.agencyFee);
+      document.getElementById("cost-total").textContent = formatNaira(total);
+
+      // Landlord Profile
+      document.getElementById("landlord-initials").textContent = item.landlord.initials;
+      document.getElementById("landlord-name").textContent = item.landlord.name;
+      document.getElementById("landlord-role").textContent = item.landlord.role;
+      document.getElementById("landlord-response").textContent = item.landlord.response;
+      document.getElementById("modal-inspection-badge").textContent = item.inspectionPolicy;
+
+      // Default tomorrow's date for inspection
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+      document.getElementById("inspect-date").value = tomorrow;
+      resetInspectionForm();
+
+      document.getElementById("property-modal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      lucide.createIcons();
+    }
+
+    function closePropertyModal() {
+      stopWalkthroughPlayback();
+      document.getElementById("property-modal").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function switchMediaTab(tab) {
+      const photoView = document.getElementById("media-photo-view");
+      const videoView = document.getElementById("media-video-view");
+      const photoBtn = document.getElementById("tab-photo-btn");
+      const videoBtn = document.getElementById("tab-video-btn");
+
+      if (tab === "photo") {
+        stopWalkthroughPlayback();
+        photoView.classList.remove("hidden");
+        videoView.classList.add("hidden");
+        photoBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-900 text-white flex items-center gap-1.5 transition";
+        videoBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5 transition";
+      } else {
+        photoView.classList.add("hidden");
+        videoView.classList.remove("hidden");
+        videoBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-900 text-white flex items-center gap-1.5 transition";
+        photoBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5 transition";
+        jumpVideoChapter(0);
+      }
+      lucide.createIcons();
+    }
+
+    function jumpVideoChapter(index) {
+      currentChapter = index;
+      const ch = videoChapters[index];
+      document.getElementById("video-timestamp").textContent = ch.time;
+      document.getElementById("video-progress-bar").style.width = ch.progress;
+      document.getElementById("video-narration").textContent = ch.note;
+      const bg = document.getElementById("modal-video-bg");
+      bg.style.transform = `scale(${1 + index * 0.04})`;
+    }
+
+    function toggleWalkthroughPlayback() {
+      if (isPlayingVideo) {
+        stopWalkthroughPlayback();
+      } else {
+        isPlayingVideo = true;
+        document.getElementById("video-play-icon").setAttribute("data-lucide", "pause");
+        lucide.createIcons();
+        videoInterval = setInterval(() => {
+          currentChapter = (currentChapter + 1) % videoChapters.length;
+          jumpVideoChapter(currentChapter);
+        }, 2600);
+      }
+    }
+
+    function stopWalkthroughPlayback() {
+      isPlayingVideo = false;
+      if (videoInterval) clearInterval(videoInterval);
+      const icon = document.getElementById("video-play-icon");
+      if (icon) {
+        icon.setAttribute("data-lucide", "play");
+        lucide.createIcons();
+      }
+    }
+
+    function submitInspectionBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById("inspect-name").value;
+      const date = document.getElementById("inspect-date").value;
+      const time = document.getElementById("inspect-time").value;
+
+      document.getElementById("inspection-form").classList.add("hidden");
+      document.getElementById("inspection-success").classList.remove("hidden");
+      document.getElementById("inspection-success-text").textContent =
+        `Hi ${name}, your ${activeProperty.inspectionPolicy.toLowerCase()} for "${activeProperty.title}" is scheduled for ${date} at ${time}. ${activeProperty.landlord.name} has been notified via WhatsApp.`;
+      lucide.createIcons();
+      showToast("Inspection Scheduled", `Confirmed for ${date} at ${time} in ${activeProperty.city}.`);
+    }
+
+    function resetInspectionForm() {
+      document.getElementById("inspection-form").classList.remove("hidden");
+      document.getElementById("inspection-success").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // STUDENT ROOMMATE-MATCHING HUB LOGIC
+    // =========================================================================
+    let activeCampusFilter = "ALL";
+
+    function renderRoommates(campus = "ALL") {
+      activeCampusFilter = campus;
+      const grid = document.getElementById("roommate-grid");
+      const list = campus === "ALL" ? roommatesData : roommatesData.filter(r => r.campus === campus);
+
+      // Update active tab styling
+      document.querySelectorAll(".roommate-tab").forEach(btn => {
+        if (btn.dataset.campus === campus) {
+          btn.className = "roommate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white transition";
+        } else {
+          btn.className = "roommate-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+        }
+      });
+
+      grid.innerHTML = list.map(rm => `
+        <div class="bg-slate-800/90 border border-slate-700/90 rounded-2xl p-5 flex flex-col justify-between hover:border-amber-400/50 transition">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-emerald-800 border border-amber-400/40 text-amber-300 font-extrabold flex items-center justify-center text-sm">
+                  ${rm.name.split(" ").map(n => n[0]).join("")}
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="font-extrabold text-white text-base">${rm.name}</h3>
+                    <span class="inline-flex items-center gap-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                      <i data-lucide="badge-check" class="w-3 h-3"></i> Matric Verified
+                    </span>
+                  </div>
+                  <p class="text-xs text-emerald-300 font-semibold mt-0.5">${rm.school} • ${rm.dept}</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">"${rm.bio}"</p>
+
+            <div class="mt-3 pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs">
+              <div>
+                <span class="text-slate-400 block text-[10px] uppercase font-bold">Target Area</span>
+                <span class="text-white font-semibold">${rm.area}</span>
+              </div>
+              <div class="text-right">
+                <span class="text-slate-400 block text-[10px] uppercase font-bold">Budget Split</span>
+                <span class="text-amber-400 font-extrabold text-sm">${formatNaira(rm.budget)}/yr</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              ${rm.tags.map(tag => `
+                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-slate-900 text-slate-300 border border-slate-700">${tag}</span>
+              `).join("")}
+            </div>
+          </div>
+
+          <button onclick="openRoommateConnectModal(${rm.id})" class="mt-5 w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-2">
+            <i data-lucide="message-square-plus" class="w-4 h-4 text-amber-300"></i> Connect to Split Rent
+          </button>
+        </div>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    function filterRoommates(campus) {
+      renderRoommates(campus);
+    }
+
+    function openRoommateConnectModal(id) {
+      const rm = roommatesData.find(r => r.id === id);
+      if (!rm) return;
+      document.getElementById("roommate-modal-title").querySelector("span").textContent = `Connect with ${rm.name}`;
+      document.getElementById("roommate-connect-body").classList.remove("hidden");
+      document.getElementById("roommate-post-body").classList.add("hidden");
+      document.getElementById("target-roommate-summary").innerHTML = `
+        <p class="font-bold text-slate-900">${rm.name} (${rm.school} • ${rm.dept})</p>
+        <p class="text-slate-600">Preferred Area: <strong>${rm.area}</strong> • Budget Split: <strong class="text-emerald-800">${formatNaira(rm.budget)}/yr</strong></p>
+      `;
+      document.getElementById("roommate-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function openRoommatePostModal() {
+      document.getElementById("roommate-modal-title").querySelector("span").textContent = "Post Verified Student Roommate Request";
+      document.getElementById("roommate-connect-body").classList.add("hidden");
+      document.getElementById("roommate-post-body").classList.remove("hidden");
+      document.getElementById("roommate-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeRoommateModal() {
+      document.getElementById("roommate-modal").classList.add("hidden");
+    }
+
+    function submitRoommateIntro(e) {
+      e.preventDefault();
+      closeRoommateModal();
+      showToast("Intro Request Sent!", "Your WhatsApp contact and message have been shared securely.");
+    }
+
+    function submitNewRoommateProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById("new-rm-name").value;
+      const campus = document.getElementById("new-rm-campus").value;
+      const dept = document.getElementById("new-rm-dept").value;
+      const budget = Number(document.getElementById("new-rm-budget").value);
+      const rawTags = document.getElementById("new-rm-tags").value.split(",").map(t => t.trim()).filter(Boolean);
+
+      const schoolMap = { Abraka: "DELSU Abraka", Oleh: "DELSU Oleh", Ozoro: "DSPZ Ozoro" };
+
+      roommatesData.unshift({
+        id: Date.now(),
+        name,
+        campus,
+        school: schoolMap[campus],
+        dept,
+        budget,
+        area: rawTags[0] || `${campus} Campus Axis`,
+        tags: rawTags.length ? rawTags : ["Matric Verified", "Bill Split"],
+        bio: `Looking for a verified roommate in ${campus} to split rent and utilities.`
+      });
+
+      closeRoommateModal();
+      renderRoommates(activeCampusFilter);
+      showToast("Roommate Request Live!", "Your verified student profile is now visible to peers.");
+    }
+
+    // =========================================================================
+    // UTILITY MODALS: VERIFY LANDLORD / LIST PROPERTY / REPORT SCAM
+    // =========================================================================
+    function openVerifyLandlordModal() {
+      document.getElementById("utility-modal-title").textContent = "Verify a Landlord or Agent in Delta State";
+      document.getElementById("utility-modal-content").innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-600 mb-4">Enter a landlord or agent's phone number or name to check if they are NIN-verified on VeriCribs or flagged on our Delta Tenant Watchlist.</p>
+        <form onsubmit="runLandlordCheck(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number or Full Name</label>
+            <input type="text" id="lookup-query" required placeholder="e.g. 0803 555 0199 or Engr. Chukwuma Nwosu" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-sm rounded-xl transition">Run Instant Verification Check</button>
+        </form>
+        <div id="lookup-result" class="hidden mt-4 p-4 rounded-xl border text-xs sm:text-sm"></div>
+      `;
+      document.getElementById("utility-modal").classList.remove("hidden");
+    }
+
+    function runLandlordCheck(e) {
+      e.preventDefault();
+      const q = document.getElementById("lookup-query").value.trim();
+      const resBox = document.getElementById("lookup-result");
+      resBox.classList.remove("hidden");
+
+      const matched = propertiesData.find(p => p.landlord.name.toLowerCase().includes(q.toLowerCase()));
+      if (matched) {
+        resBox.className = "mt-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs sm:text-sm space-y-1";
+        resBox.innerHTML = `
+          <p class="font-extrabold flex items-center gap-1.5 text-emerald-800"><i data-lucide="badge-check" class="w-4 h-4 text-amber-500"></i> VERIFIED RECORD FOUND</p>
+          <p><strong>${matched.landlord.name}</strong> (${matched.landlord.role}) is active in <strong>${matched.city}</strong> with zero tenant disputes.</p>
+        `;
+      } else {
+        resBox.className = "mt-4 p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs sm:text-sm space-y-1";
+        resBox.innerHTML = `
+          <p class="font-extrabold">Not Yet Listed on VeriCribs</p>
+          <p>We have no active verification record for "<strong>${q}</strong>". Do NOT pay any inspection or caution fee before requesting a physical VeriCribs field check.</p>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function openListPropertyModal() {
+      document.getElementById("utility-modal-title").textContent = "List a Verified Property (Landlords & Caretakers)";
+      document.getElementById("utility-modal-content").innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-600 mb-4">Reach verified tenants and students across Asaba, Warri, Abraka, Oleh, and Ozoro. Our field team will visit within 24 hours to shoot your video walkthrough.</p>
+        <form onsubmit="submitPropertyLead(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name</label>
+              <input type="text" required placeholder="Chief / Mr / Mrs..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Role</label>
+              <select class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                <option>Direct Landlord / Owner</option>
+                <option>Authorized Caretaker / Lawyer</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">City / Campus</label>
+              <select class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                <option>Asaba</option>
+                <option>Warri / Effurun</option>
+                <option>Abraka (DELSU)</option>
+                <option>Oleh (DELSU)</option>
+                <option>Ozoro (DSPZ)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number</label>
+              <input type="tel" required placeholder="0803 000 0000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Property Street & Total Package Price</label>
+            <input type="text" required placeholder="e.g. 2-Bed Flat off Summit Rd, Asaba — ₦850k Total Package" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-sm rounded-xl transition">Request Free Field Verification</button>
+        </form>
+      `;
+      document.getElementById("utility-modal").classList.remove("hidden");
+    }
+
+    function submitPropertyLead(e) {
+      e.preventDefault();
+      closeUtilityModal();
+      showToast("Verification Scheduled", "Our Delta field officer will call you within 2 hours to book video capture.");
+    }
+
+    function openScamReportModal() {
+      document.getElementById("utility-modal-title").textContent = "Report a Fake Listing or Fraudulent Agent";
+      document.getElementById("utility-modal-content").innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-600 mb-4">Help protect fellow Delta residents and students. Reports are investigated immediately and added to our public warning database.</p>
+        <form onsubmit="submitScamReport(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Suspect Agent / Account Name & Phone</label>
+            <input type="text" required placeholder="e.g. 'Agent Sly' - 0809 000 0000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">City / Campus Area</label>
+            <select class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+              <option>Asaba</option>
+              <option>Warri / Effurun</option>
+              <option>Abraka</option>
+              <option>Oleh</option>
+              <option>Ozoro</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">What happened?</label>
+            <textarea rows="3" required placeholder="Describe fake inspection fees, double-renting, or unverified payment demands..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs"></textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-rose-700 hover:bg-rose-600 text-white font-bold text-sm rounded-xl transition">Submit Confidential Scam Alert</button>
+        </form>
+      `;
+      document.getElementById("utility-modal").classList.remove("hidden");
+    }
+
+    function submitScamReport(e) {
+      e.preventDefault();
+      closeUtilityModal();
+      showToast("Alert Logged", "Thank you! Our Trust & Safety desk in Asaba is reviewing this report.");
+    }
+
+    function closeUtilityModal() {
+      document.getElementById("utility-modal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // MOBILE MENU, TOAST & INITIALIZATION
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add("hidden");
+    }
+
+    let toastTimeout = null;
+    function showToast(title, msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-msg").textContent = msg;
+      box.classList.remove("hidden");
+      lucide.createIcons();
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 4500);
+    }
+
+    // Close modals on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePropertyModal();
+        closeRoommateModal();
+        closeUtilityModal();
+      }
+    });
+
+    // Initial Render on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderListings(propertiesData);
+      renderRoommates("ALL");
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
